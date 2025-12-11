@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือความชื้นทุเรียน - สวนทุเรียนคุณภาพ สูตรปุ๋ย อ.ภพ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f0fdf4; /* Green-50 */
+        }
+        .durian-gradient {
+            background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #15803d;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            border: 2px solid white;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #e5e7eb;
+            border-radius: 9999px;
+        }
+        
+        /* Modal Animation */
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        body.modal-active {
+            overflow-x: hidden;
+            overflow-y: hidden !important;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navbar (Updated) -->
+    <nav class="bg-white/95 backdrop-blur-md fixed w-full z-50 shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <!-- Logo Image (Larger, No Background) -->
+                <div class="w-16 h-16 flex items-center justify-center">
+                    <img src="https://i.postimg.cc/FR0vwZg8/logo-thippruk-stork-white-01.png" alt="Thippruk Logo" class="w-full h-full object-contain filter drop-shadow-sm bg-white rounded-lg p-1"> 
+                </div>
+                <!-- Updated Brand Name (Reduced to ~70%) -->
+                <span class="font-bold text-green-800 text-lg md:text-xl tracking-tight">
+                    สวนทุเรียนคุณภาพ "สูตรปุ๋ย อ.ภพ"
+                </span>
+            </div>
+            <!-- Mobile Menu Button (Optional placeholder) -->
+            <a href="#interactive-tool" class="hidden md:block bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-green-700 transition">
+                <i class="fa-solid fa-calculator mr-2"></i>เครื่องมือช่วยตัดสินใจ
+            </a>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="h-24"></div>
+
+    <!-- Hero Section -->
+    <header class="durian-gradient text-white py-12 md:py-16 relative">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            
+            <!-- Special Advisory Trigger Button -->
+            <div class="mb-8 animate-bounce">
+                <button onclick="toggleModal()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full shadow-lg border-2 border-white transform transition hover:scale-105 flex items-center justify-center gap-2 mx-auto">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>ด่วน! แก้ปัญหาดอกฝ่อแห้งแดง & ค่าความชื้นกักโศก</span>
+                </button>
+            </div>
+
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">ค่าความชื้นที่ "ดีที่สุด" ในการปลูกทุเรียน</h1>
+            <p class="text-lg md:text-xl text-green-100 font-light mb-8">สรุปค่าความชื้นสัมพัทธ์ (RH) และความชื้นในดิน (Soil Moisture) เพื่อเพิ่มผลผลิตและลดโรค</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20">
+                    <p class="text-sm text-green-100">ความชื้นอากาศ (RH) เหมาะสม</p>
+                    <p class="text-3xl font-bold text-yellow-300">75 - 85%</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20">
+                    <p class="text-sm text-green-100">ความชื้นดิน (Tensiometer) เหมาะสม</p>
+                    <p class="text-3xl font-bold text-blue-200">-20 ถึง -60 kPa</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-12">
+
+        <!-- Info Grid -->
+        <section class="grid md:grid-cols-2 gap-8 mb-16">
+            <!-- Air Humidity -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-blue-400">
+                <h2 class="text-xl font-bold text-blue-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-rain"></i> ความชื้นสัมพัทธ์ในอากาศ (RH)
+                </h2>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                        <span><strong>75-85%:</strong> ช่วงที่ดีที่สุด ใบปรุงอาหารได้ดี ไม่เครียด</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-exclamation text-red-500 mt-1"></i>
+                        <span><strong>ต่ำกว่า 50%:</strong> อากาศแห้งจัด ดอกร่วง เกสรไม่ติด (ต้องเปิดน้ำช่วย)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-exclamation text-orange-500 mt-1"></i>
+                        <span><strong>สูงกว่า 90%:</strong> เสี่ยงโรคราใบติดและผลเน่า (ต้องแต่งกิ่งให้โปร่ง)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Soil Moisture -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-yellow-600">
+                <h2 class="text-xl font-bold text-yellow-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-droplet"></i> ความชื้นในดิน (Soil Moisture)
+                </h2>
+                <div class="text-sm text-gray-500 mb-2">*วัดค่าด้วย Tensiometer (หน่วย -kPa หรือ cb)</div>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                        <span><strong>-20 ถึง -60 kPa:</strong> รากดูดน้ำได้ดีที่สุด (ดินหมาดพอดี)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-xmark text-blue-500 mt-1"></i>
+                        <span><strong>0 ถึง -10 kPa:</strong> แฉะเกินไป รากเน่าได้ง่าย</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i>
+                        <span><strong>เกิน -80 kPa:</strong> ดินแห้งวิกฤต ต้นเริ่มทิ้งใบ</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Interactive Tool Section -->
+        <section id="interactive-tool" class="mb-16 scroll-mt-24">
+            <h2 class="text-2xl font-bold text-center text-green-900 mb-6">
+                <i class="fa-solid fa-calculator mr-2"></i> เครื่องมือช่วยตัดสินใจ (Interactive)
+            </h2>
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                <div class="bg-gray-50 border-b border-gray-200 px-6 py-4">
+                    <h3 class="font-bold text-gray-700">จำลองการอ่านค่ามิเตอร์ (Tensiometer)</h3>
+                </div>
+                <div class="p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
+                    
+                    <!-- Control Area -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-2">
+                                <i class="fa-solid fa-gauge mr-1"></i> อ่านค่าได้เท่าไหร่? (cb/kPa):
+                            </label>
+                            <input type="range" id="moistureSlider" min="0" max="90" value="42" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1 font-mono">
+                                <span>0 (WET)</span>
+                                <span>20 (OPT)</span>
+                                <span>40 (DRY)</span>
+                                <span>80 (CRIT)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center">
+                            <div class="relative bg-white border-2 border-gray-800 rounded-lg px-8 py-4 shadow-inner">
+                                <span id="sliderValue" class="text-5xl font-bold text-gray-800 tracking-wider">42</span>
+                                <span class="text-gray-500 ml-2 font-medium">cb</span>
+                            </div>
+                        </div>
+                        <p class="text-center text-xs text-gray-400">*เลื่อนแถบเพื่อจำลองค่าที่อ่านได้จากมิเตอร์</p>
+                    </div>
+
+                    <!-- Result Area -->
+                    <div id="resultBox" class="rounded-xl border-2 border-orange-200 bg-orange-50 p-6 transition-colors duration-300">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div id="statusIcon" class="bg-orange-100 p-3 rounded-full text-orange-600">
+                                <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-orange-800 mb-1" id="statusTitle">DRY WARNING</h4>
+                                <h3 class="text-xl font-bold text-gray-800" id="statusText">ดินเริ่มแห้ง (Dry Warning)</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-orange-200/50 pt-4 mt-2">
+                            <p class="text-sm text-gray-600 mb-2"><i class="fa-solid fa-circle-info mr-1"></i> อาการของดิน/พืช:</p>
+                            <p id="symptomText" class="font-medium text-gray-800 mb-4">พืชเริ่มเกิดความเครียด (Stress) การเติบโตชะงัก</p>
+                            
+                            <div class="bg-white rounded-lg p-3 border border-orange-100 shadow-sm">
+                                <p class="text-xs text-gray-400 mb-1"><i class="fa-solid fa-seedling mr-1"></i> คำแนะนำ:</p>
+                                <p id="adviceText" class="text-orange-700 font-bold">🚨 ให้น้ำด่วน! เพิ่มปริมาณน้ำมากกว่าปกติ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Tensiometer Usage Section -->
+        <section id="tensiometer-guide" class="mb-16">
+            <div class="bg-white rounded-2xl shadow-lg border border-green-100 overflow-hidden">
+                <div class="bg-green-600 px-6 py-4">
+                    <h3 class="text-xl font-bold text-white flex items-center">
+                        <i class="fa-solid fa-ruler-combined mr-2"></i> การใช้งานเครื่อง Tensiometer กับทุเรียน
+                    </h3>
+                </div>
+                
+                <div class="p-6 md:p-8"> <!-- Changed grid to single column layout -->
+                    <!-- Text Content -->
+                    <div class="max-w-3xl mx-auto">
+                        <!-- Soil Image (Kept as requested) -->
+                        <div class="mb-6 relative group cursor-pointer" onclick="openImageModal('https://i.postimg.cc/MZBmXsrx/soil_grass_blue_sky_copy2.webp')">
+                            <img src="https://i.postimg.cc/MZBmXsrx/soil_grass_blue_sky_copy2.webp" alt="ชั้นดินและรากพืช" class="w-full h-48 md:h-64 object-cover rounded-lg shadow-sm hover:opacity-90 transition border border-gray-200">
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 bg-black/20 rounded-lg">
+                                <span class="bg-white/90 text-gray-800 text-xs font-bold px-3 py-1 rounded-full shadow-md backdrop-blur-sm"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> คลิกดูภาพขยาย</span>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-green-50 p-6 rounded-xl border border-green-100">
+                                <h4 class="font-bold text-green-800 text-lg mb-2">
+                                    <i class="fa-solid fa-arrow-down-long mr-2"></i> ความลึกที่เหมาะสม
+                                </h4>
+                                <p class="text-gray-600 leading-relaxed">
+                                    ควรปักหัววัด (Ceramic Cup) ลงในดินลึกประมาณ <span class="font-bold text-green-700 bg-white px-2 py-0.5 rounded shadow-sm">30-50 เซนติเมตร</span> จากผิวดิน 
+                                </p>
+                                <p class="text-gray-500 text-sm mt-3 bg-white/50 p-2 rounded">
+                                    *เหตุผล: เป็นระดับความลึกที่รากทุเรียนหากินและดูดน้ำได้มากที่สุด ทำให้ได้ค่าที่สะท้อนความต้องการน้ำจริงของพืช
+                                </p>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                                <h4 class="font-bold text-green-800 text-lg mb-2">
+                                    <i class="fa-solid fa-location-dot mr-2"></i> จุดติดตั้งที่แนะนำ
+                                </h4>
+                                <ul class="space-y-3 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-2 text-lg"></i>
+                                        <span>ติดตั้งใน <strong>หลายจุด</strong> ทั้งในทรงพุ่มและนอกทรงพุ่มเพื่อเปรียบเทียบความชื้น</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-2 text-lg"></i>
+                                        <span>ควรติดตั้ง <strong>หลายระดับความลึก</strong> หากต้องการข้อมูลที่ละเอียดแม่นยำยิ่งขึ้น</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Growth Stages Timeline -->
+        <section>
+            <h2 class="text-2xl font-bold text-center text-green-900 mb-8">
+                <i class="fa-solid fa-clock-rotate-left mr-2"></i> การจัดการน้ำตามระยะการเจริญเติบโต
+            </h2>
+            
+            <div class="space-y-6">
+                <!-- Stage 1 -->
+                <div class="bg-white rounded-xl shadow p-6 card-hover transition duration-300 border border-green-100">
+                    <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+                        <div class="bg-green-100 p-3 rounded-full text-green-600 min-w-[60px] text-center">
+                            <i class="fa-brands fa-envira text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-800">1. ระยะทำใบ (ใบเพสลาด)</h3>
+                            <p class="text-gray-600 text-sm">ต้องการความชื้นสม่ำเสมอ เพื่อให้แตกยอดสมบูรณ์</p>
+                        </div>
+                        <div class="bg-blue-50 px-4 py-2 rounded-lg border border-blue-100 text-center min-w-[150px]">
+                            <span class="block text-xs text-gray-500">ความชื้นดิน (kPa)</span>
+                            <span class="font-bold text-blue-700">-20 ถึง -40</span>
+                            <span class="block text-xs text-green-600">ดินชื้น</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="bg-white rounded-xl shadow p-6 card-hover transition duration-300 border border-orange-100 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 bg-orange-500 text-white text-xs px-2 py-1 rounded-bl">จุดเปลี่ยนสำคัญ</div>
+                    <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+                        <div class="bg-orange-100 p-3 rounded-full text-orange-600 min-w-[60px] text-center">
+                            <i class="fa-solid fa-temperature-empty text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-800">2. ระยะสะสมอาหาร (เตรียมออกดอก)</h3>
+                            <p class="text-gray-600 text-sm"><strong>งดน้ำ 10-14 วัน</strong> เพื่อสร้างความเครียด (Stress) กระตุ้นตาดอก</p>
+                        </div>
+                        <div class="bg-orange-50 px-4 py-2 rounded-lg border border-orange-100 text-center min-w-[150px]">
+                            <span class="block text-xs text-gray-500">ความชื้นดิน (kPa)</span>
+                            <span class="font-bold text-orange-700">> -200</span>
+                            <span class="block text-xs text-red-500">ดินแห้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="bg-white rounded-xl shadow p-6 card-hover transition duration-300 border border-yellow-100">
+                    <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+                        <div class="bg-yellow-100 p-3 rounded-full text-yellow-600 min-w-[60px] text-center">
+                            <i class="fa-solid fa-sun-plant-wilt text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-800">3. ระยะดอกบาน & ผสมเกสร</h3>
+                            <p class="text-gray-600 text-sm">ลดน้ำลงเหลือ 1/3 เพื่อให้ละอองเรณูฟุ้งกระจาย (ถ้าชื้นไปผสมไม่ติด)</p>
+                        </div>
+                        <div class="bg-yellow-50 px-4 py-2 rounded-lg border border-yellow-100 text-center min-w-[150px]">
+                            <span class="block text-xs text-gray-500">ความชื้นดิน (kPa)</span>
+                            <span class="font-bold text-yellow-700">-40 ถึง -60</span>
+                            <span class="block text-xs text-gray-600">หมาดๆ (ไม่แฉะ)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="bg-white rounded-xl shadow p-6 card-hover transition duration-300 border border-blue-100">
+                    <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+                        <div class="bg-blue-100 p-3 rounded-full text-blue-600 min-w-[60px] text-center">
+                            <i class="fa-solid fa-basket-shopping text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-800">4. ระยะขยายผล (ลูกเท่ากระป๋องนม)</h3>
+                            <p class="text-gray-600 text-sm">ช่วงวิกฤต ห้ามขาดน้ำ เพิ่มปริมาณน้ำเต็มที่เพื่อขยายขนาด</p>
+                        </div>
+                        <div class="bg-blue-50 px-4 py-2 rounded-lg border border-blue-100 text-center min-w-[150px]">
+                            <span class="block text-xs text-gray-500">ความชื้นดิน (kPa)</span>
+                            <span class="font-bold text-blue-700">-20 ถึง -40</span>
+                            <span class="block text-xs text-green-600">ชื้นสูง</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Stage 5 -->
+                 <div class="bg-white rounded-xl shadow p-6 card-hover transition duration-300 border border-gray-100">
+                    <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+                        <div class="bg-gray-100 p-3 rounded-full text-gray-600 min-w-[60px] text-center">
+                            <i class="fa-solid fa-scissors text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-gray-800">5. ระยะก่อนเก็บเกี่ยว (15-20 วัน)</h3>
+                            <p class="text-gray-600 text-sm">ลดน้ำเหลือ 30-50% เพื่อเร่งสีเนื้อ เพิ่มความหวาน ลดปัญหาไส้ซึม</p>
+                        </div>
+                        <div class="bg-gray-50 px-4 py-2 rounded-lg border border-gray-200 text-center min-w-[150px]">
+                            <span class="block text-xs text-gray-500">ความชื้นดิน (kPa)</span>
+                            <span class="font-bold text-gray-700">-50 ถึง -60</span>
+                            <span class="block text-xs text-gray-500">เริ่มแห้ง</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section class="mt-12 text-center">
+            <h3 class="text-xl font-semibold mb-4 text-green-800">เครื่องมือที่ควรมี</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="bg-white border border-green-200 px-4 py-2 rounded-full shadow-sm text-green-700">
+                    <i class="fa-solid fa-ruler-vertical mr-2"></i> Tensiometer (วัดความชื้นดิน)
+                </span>
+                <span class="bg-white border border-blue-200 px-4 py-2 rounded-full shadow-sm text-blue-700">
+                    <i class="fa-solid fa-gauge-high mr-2"></i> Hygrometer (วัดความชื้นอากาศ)
+                </span>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <section id="reference" class="mt-16 pt-8 border-t border-gray-200">
+            <h3 class="text-lg font-bold text-gray-700 mb-4"><i class="fa-solid fa-book mr-2"></i>เอกสารอ้างอิง (References)</h3>
+            <div class="bg-gray-50 rounded-lg p-6 text-sm text-gray-600 space-y-4">
+                
+                <div class="flex gap-2">
+                    <span class="font-bold min-w-[20px]">1.</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">กรมวิชาการเกษตร (Department of Agriculture)</p>
+                        <p class="mb-1">เอกสาร: การจัดการการผลิตทุเรียนเพื่อรองรับภัยธรรมชาติ (ระบุค่า RH 75-85%)</p>
+                        <a href="https://www.doa.go.th/hort/wp-content/uploads/2024/11/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B8%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%A0%E0%B8%B1%E0%B8%A2%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4.pdf" target="_blank" class="text-blue-600 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-link text-xs"></i> คลิกเพื่ออ่านฉบับเต็ม (PDF)
+                        </a>
+                    </div>
+                </div>
+                <!-- ... other references ... -->
+                 <div class="flex gap-2">
+                    <span class="font-bold min-w-[20px]">2.</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">กรมส่งเสริมการเกษตร (DOAE)</p>
+                        <p class="mb-1">เอกสาร: เทคนิคการปลูกและดูแลรักษาทุเรียน (การงดน้ำกระตุ้นดอก)</p>
+                        <a href="https://esc.doae.go.th/wp-content/uploads/2021/06/Durian.pdf" target="_blank" class="text-blue-600 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-link text-xs"></i> คลิกเพื่ออ่านฉบับเต็ม (PDF)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <span class="font-bold min-w-[20px]">3.</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">มหาวิทยาลัยเกษตรศาสตร์ (Kasetsart University)</p>
+                        <p class="mb-1">คู่มือ: เครื่องวัดแรงดึงน้ำของดิน (Tensiometer) และค่า kPa มาตรฐานพืช</p>
+                        <a href="https://www.cab.kps.ku.ac.th/plantbiophysics/pdf/60TensiometerSimpleExplain.pdf" target="_blank" class="text-blue-600 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-link text-xs"></i> คลิกเพื่ออ่านฉบับเต็ม (PDF)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <span class="font-bold min-w-[20px]">4.</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">สำนักวิจัยและพัฒนาการเกษตรเขตที่ 6 (สวพ.6)</p>
+                        <p class="mb-1">งานวิจัย: การจัดการน้ำอย่างประหยัดที่มีผลต่อพัฒนาการของทุเรียน</p>
+                        <a href="https://www.doa.go.th/hort/wp-content/uploads/2020/12/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%99%E0%B9%89%E0%B9%89%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%A2%E0%B8%B1%E0%B8%94%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%9C%E0%B8%A5%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99.pdf" target="_blank" class="text-blue-600 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-link text-xs"></i> คลิกเพื่ออ่านงานวิจัย (PDF)
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <span class="font-bold min-w-[20px]">5.</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">มหาวิทยาลัยบูรพา (Burapha University)</p>
+                        <p class="mb-1">งานวิจัย: การศึกษาปริมาณการใช้น้ำของทุเรียนพันธุ์หมอนทอง (ค่า VPD)</p>
+                        <a href="https://www.chanthaburi.buu.ac.th/datacenter/009.pdf" target="_blank" class="text-blue-600 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-link text-xs"></i> คลิกเพื่ออ่านบทคัดย่อ (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- New Contact Section -->
+    <section class="py-10 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- 1. Image Banner (Primary View) -->
+            <img 
+                src="contact2.webp" 
+                alt="Contact Channels AG-ZIENCE" 
+                class="w-full h-auto rounded-xl shadow-sm object-contain mx-auto"
+                onerror="this.style.display='none'; document.getElementById('contact-fallback').classList.remove('hidden');"
+            >
+
+            <!-- 2. Responsive Fallback -->
+            <div id="contact-fallback" class="hidden">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8 p-6 bg-gray-50 rounded-2xl border border-gray-200">
+                    
+                    <!-- Left: Logos -->
+                    <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+                        <div class="w-48 h-auto flex-shrink-0">
+                            <img src="https://i.postimg.cc/Jh8b2SdJ/logo-ag-zience-02.png" alt="AG-ZIENCE Logo" class="w-full h-full object-contain">
+                        </div>
+                        <div class="w-20 h-20 bg-white rounded-lg p-2 shadow-sm border border-gray-100 flex-shrink-0">
+                            <img src="https://i.postimg.cc/FR0vwZg8/logo-thippruk-stork-white-01.png" alt="Thippruk" class="w-full h-full object-contain">
+                        </div>
+                    </div>
+
+                    <!-- Middle: Social Links -->
+                    <div class="flex flex-col gap-3 w-full max-w-lg">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/groups/159157714503728/" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-blue-50 transition-colors border border-gray-100 group">
+                            <i class="fa-brands fa-facebook text-blue-600 text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium text-gray-700 group-hover:text-blue-700">ใส่ปุ๋ยให้ถูกพืชก็งาม by อ.ภพ</span>
+                        </a>
+                        <!-- Line OpenChat -->
+                        <a href="https://line.me/ti/g2/I7FoCIyNFx5P3g3duDjoq9AYF4OYvE6ZERNBfQ?utm_source=invitation&utm_medium=QR_code&utm_campaign=default" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-green-50 transition-colors border border-gray-100 group">
+                            <i class="fa-brands fa-line text-green-500 text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <div class="flex flex-col">
+                                <span class="font-medium text-gray-700 group-hover:text-green-700">ปุ๋ยอ.ภพ #ทุเรียนคุณภาพ</span>
+                                <span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full w-fit">OpenChat</span>
+                            </div>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://vt.tiktok.com/ZSAUQpRvp/" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-gray-50 transition-colors border border-gray-100 group">
+                            <i class="fa-brands fa-tiktok text-black text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium text-gray-700 group-hover:text-black">metalpob</span>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/@ajarnpobsak1613" target="_blank" class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm hover:bg-red-50 transition-colors border border-gray-100 group">
+                            <i class="fa-brands fa-youtube text-red-600 text-3xl w-8 text-center group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium text-gray-700 group-hover:text-red-700">Ajarn Pobsak</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Updated) -->
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex justify-center gap-2 mb-4 flex-wrap">
+                <span class="text-green-500">#ปุ๋ยอาจารย์ภพ</span>
+                <span class="text-white">#agz</span>
+                <span class="text-green-500">#สาระดีๆ</span>
+                <span class="text-white">#ใส่ปุ๋ยให้ถูกพืชก็งาม</span>
+            </div>
+            <p class="text-sm">© 2024 สาระดีๆ จากปุ๋ยอ.ภพ เพื่อพี่น้องชาวสวนทุเรียน</p>
+        </div>
+    </footer>
+
+    <!-- ADVISORY MODAL (Updated) -->
+    <div id="advisoryModal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[60]">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50" onclick="toggleModal()"></div>
+        
+        <div class="modal-container bg-white w-11/12 md:max-w-3xl mx-auto rounded-xl shadow-2xl z-50 overflow-y-auto max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div class="bg-red-600 px-6 py-4 rounded-t-xl flex justify-between items-center sticky top-0 z-10">
+                <h3 class="text-white font-bold text-lg md:text-xl"><i class="fa-solid fa-triangle-exclamation mr-2"></i>การจัดการดอกทุเรียนฝ่อแห้งแดง</h3>
+                <button onclick="toggleModal()" class="text-white hover:text-gray-200 focus:outline-none">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="px-6 py-6 text-left">
+                
+                <!-- Problem Section -->
+                <div class="mb-6 border-b border-gray-100 pb-4">
+                    <h4 class="text-red-700 font-bold text-lg mb-2">🔴 ปัญหาและสาเหตุ</h4>
+                    <p class="text-gray-600 text-sm mb-2">ทุเรียนทางภาคตะวันออกกำลังประสบปัญหาดอกฝ่อแห้งแดงขณะที่ตาดอกกำลังดัน สาเหตุหลักเกิดจาก:</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 ml-2">
+                        <li>น้ำน้อยไป / ความชื้นสัมพัทธ์ต่ำ</li>
+                        <li>ลมแรง / อากาศร้อนจัด</li>
+                        <li>อุณหภูมิที่สวิงอย่างรุนแรง</li>
+                    </ul>
+                </div>
+
+                <!-- Solution Section -->
+                <div class="mb-6 border-b border-gray-100 pb-4">
+                    <h4 class="text-blue-700 font-bold text-lg mb-2">💧 แนวทางการแก้ไข (การจัดการน้ำ)</h4>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 mb-4">
+                        <p class="text-sm font-semibold text-gray-800 mb-2">⚠️ การให้น้ำต้องแม่นยำพิเศษ:</p>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li><span class="text-red-600 font-bold">ให้น้อยไป:</span> ดอกจะยังคงแดง</li>
+                            <li><span class="text-green-600 font-bold">ให้มากไป:</span> ไนโตรเจนพุ่ง ดอกจะแหลม หรือกลายเป็นตาแขนง</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border-2 border-green-500 rounded-lg p-4 relative">
+                        <span class="absolute top-0 right-0 bg-green-500 text-white text-xs px-2 py-1 rounded-bl">แนะนำโดย อ.ภพ</span>
+                        <h5 class="font-bold text-green-800 mb-2"><i class="fa-solid fa-gauge-high mr-1"></i> ใช้เทนซิโอมิเตอร์ (Tensio-meter)</h5>
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="text-3xl font-bold text-green-600">35-45</div>
+                            <div class="text-xs text-gray-500">ค่าที่เหมาะสม<br>ช่วงกักโศก (cb)</div>
+                        </div>
+                        <ol class="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                            <li>เมื่อค่าเกิน <strong>45</strong> (ดินเริ่มแห้ง) → <span class="text-blue-600 font-bold">เริ่มให้น้ำ</span></li>
+                            <li>ให้น้ำจนค่ากลับมาที่ <strong>35</strong> → <span class="text-red-600 font-bold">หยุดทันที</span></li>
+                            <li>รอจนค่าดีดกลับไปเกิน <strong>45</strong> อีกครั้ง → ค่อยให้น้ำรอบใหม่</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Supplement Section (Updated with Images) -->
+                <div>
+                    <h4 class="text-purple-700 font-bold text-lg mb-3">💊 การบำรุงด้วยอาหารเสริม (ช่วงอากาศแปรปรวน)</h4>
+                    <div class="grid md:grid-cols-3 gap-3">
+                        <!-- Item 1 -->
+                        <div class="bg-gray-50 p-3 rounded border border-gray-200 flex flex-col items-center text-center">
+                            <img src="https://i.postimg.cc/Wp9qN0TB/hexr-khen.webp" alt="เฮอริเคน" class="w-full h-32 object-contain mb-2 rounded bg-white p-1">
+                            <h6 class="font-bold text-gray-800 text-sm">1. เฮอริเคน (Amino All)</h6>
+                            <p class="text-xs text-gray-500 mt-1">อะมิโน 19 ชนิด + กลูต้าไธโอน ช่วยให้ทนร้อน ทนแล้ง</p>
+                            <div class="mt-2 text-xs bg-gray-200 inline-block px-2 py-1 rounded">100-200cc / 200L</div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="bg-gray-50 p-3 rounded border border-gray-200 flex flex-col items-center text-center">
+                            <img src="https://i.postimg.cc/6Qsvswtd/ค_เลตแคล_บ_02_copy.png" alt="คีเลตแคล-บี" class="w-full h-32 object-contain mb-2 rounded bg-white p-1">
+                            <h6 class="font-bold text-gray-800 text-sm">2. คีเลตแคล-บี</h6>
+                            <p class="text-xs text-gray-500 mt-1">แคลเซียมโบรอนคีเลท เสริมผนังเซลล์ ลดการสูญเสียน้ำ</p>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="bg-gray-50 p-3 rounded border border-gray-200 flex flex-col items-center text-center">
+                            <img src="https://i.postimg.cc/qq7tcvXK/ซ_งค_เทอร_โบ.webp" alt="ซิงค์เทอร์โบ" class="w-full h-32 object-contain mb-2 rounded bg-white p-1">
+                            <h6 class="font-bold text-gray-800 text-sm">3. ซิงค์เทอร์โบ (Zinc Turbo)</h6>
+                            <p class="text-xs text-gray-500 mt-1">ซิงค์+แมงกานีส+วิตามิน B ช่วยพืชทำงานได้ดีในอากาศผันผวน</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-gray-100 px-6 py-4 rounded-b-xl text-right">
+                <button onclick="toggleModal()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg shadow transition">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: IMAGE MODAL (Lightbox) -->
+    <div id="imageModal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[70]">
+        <div class="modal-overlay absolute w-full h-full bg-black/90" onclick="closeImageModal()"></div>
+        <div class="relative z-50 max-w-4xl max-h-[90vh] mx-auto p-4 flex flex-col items-center">
+            <button onclick="closeImageModal()" class="absolute -top-10 right-0 text-white hover:text-gray-300 focus:outline-none">
+                <i class="fa-solid fa-xmark text-3xl"></i>
+            </button>
+            <img id="modalImage" src="" class="max-w-full max-h-[85vh] rounded-lg shadow-2xl object-contain" alt="Full size image">
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Interactive Tool Logic
+        const slider = document.getElementById('moistureSlider');
+        const sliderValue = document.getElementById('sliderValue');
+        const resultBox = document.getElementById('resultBox');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusTitle = document.getElementById('statusTitle');
+        const statusText = document.getElementById('statusText');
+        const symptomText = document.getElementById('symptomText');
+        const adviceText = document.getElementById('adviceText');
+
+        function updateStatus() {
+            const val = parseInt(slider.value);
+            sliderValue.textContent = val;
+
+            // Defines states
+            // < 15: Wet
+            // 15 - 25: Optimal
+            // 25 - 60: Dry Warning
+            // > 60: Critical Dry
+            
+            // RESET Classes
+            resultBox.className = "rounded-xl border-2 p-6 transition-colors duration-300";
+            statusIcon.className = "p-3 rounded-full mb-1 inline-block";
+
+            if (val < 15) {
+                // WET
+                resultBox.classList.add('border-blue-200', 'bg-blue-50');
+                statusIcon.innerHTML = '<i class="fa-solid fa-water text-2xl"></i>';
+                statusIcon.classList.add('bg-blue-100', 'text-blue-600');
+                statusTitle.textContent = "SATURATED";
+                statusTitle.className = "text-xs font-bold uppercase tracking-wider text-blue-800 mb-1";
+                statusText.textContent = "ดินแฉะเกินไป (Too Wet)";
+                symptomText.textContent = "รากขาดอากาศหายใจ เสี่ยงเกิดโรครากเน่าโคนเน่า";
+                adviceText.innerHTML = "⛔ หยุดให้น้ำทันที! และดูแลการระบายน้ำ";
+                adviceText.className = "text-blue-700 font-bold";
+            } else if (val >= 15 && val <= 25) {
+                // OPTIMAL
+                resultBox.classList.add('border-green-200', 'bg-green-50');
+                statusIcon.innerHTML = '<i class="fa-solid fa-check text-2xl"></i>';
+                statusIcon.classList.add('bg-green-100', 'text-green-600');
+                statusTitle.textContent = "OPTIMAL";
+                statusTitle.className = "text-xs font-bold uppercase tracking-wider text-green-800 mb-1";
+                statusText.textContent = "ความชื้นเหมาะสม (Good)";
+                symptomText.textContent = "พืชเติบโตได้ดี รากดูดน้ำและปุ๋ยได้เต็มที่";
+                adviceText.innerHTML = "✅ รักษาระดับการให้น้ำนี้ไว้";
+                adviceText.className = "text-green-700 font-bold";
+            } else if (val > 25 && val <= 60) {
+                // DRY WARNING
+                resultBox.classList.add('border-orange-200', 'bg-orange-50');
+                statusIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-2xl"></i>';
+                statusIcon.classList.add('bg-orange-100', 'text-orange-600');
+                statusTitle.textContent = "DRY WARNING";
+                statusTitle.className = "text-xs font-bold uppercase tracking-wider text-orange-800 mb-1";
+                statusText.textContent = "ดินเริ่มแห้ง (Warning)";
+                symptomText.textContent = "พืชเริ่มเกิดความเครียด (Stress) การเติบโตชะงัก";
+                adviceText.innerHTML = "💧 ให้น้ำเพิ่ม! ควรให้น้ำทันทีในรอบต่อไป";
+                adviceText.className = "text-orange-700 font-bold";
+            } else {
+                // CRITICAL
+                resultBox.classList.add('border-red-200', 'bg-red-50');
+                statusIcon.innerHTML = '<i class="fa-solid fa-fire text-2xl"></i>';
+                statusIcon.classList.add('bg-red-100', 'text-red-600');
+                statusTitle.textContent = "CRITICAL";
+                statusTitle.className = "text-xs font-bold uppercase tracking-wider text-red-800 mb-1";
+                statusText.textContent = "ดินแห้งวิกฤต (Danger)";
+                symptomText.textContent = "ใบเหี่ยว ใบไหม้ ต้นอาจทิ้งใบหรือผลร่วง";
+                adviceText.innerHTML = "🚨 ให้น้ำด่วนที่สุด! อัดน้ำเพื่อฟื้นสภาพดิน";
+                adviceText.className = "text-red-700 font-bold";
+            }
+        }
+
+        slider.addEventListener('input', updateStatus);
+        
+        // Init
+        updateStatus();
+
+        // Advisory Modal Logic
+        function toggleModal() {
+            const body = document.querySelector('body');
+            const modal = document.getElementById('advisoryModal');
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            body.classList.toggle('modal-active');
+        }
+
+        // Image Modal Logic (Lightbox)
+        function openImageModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const body = document.querySelector('body');
+            
+            modalImg.src = src;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            body.classList.add('modal-active');
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            const body = document.querySelector('body');
+            
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            body.classList.remove('modal-active');
+        }
+    </script>
+</body>
+</html>
